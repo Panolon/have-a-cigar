@@ -43,6 +43,7 @@ Y = np.array(Y)
 STEP = 1 / (eigs[0] + eigs[-1])
 EPSILON = 1e-9
 times = 0
+TIMES = 1000000
 
 # X has dimension m x n : m: rows, n: columns
 rows = X.shape[0]
@@ -87,7 +88,7 @@ ax2.plot([lo, hi], [lo, hi], 'k--', lw=1)
 scat = ax2.scatter(Y, Y_hat, s=15)
 ax2.set_xlabel('Y'); ax2.set_ylabel('Y_hat')
 
-while (abs(distance) > EPSILON and times < 10000000) and abs(distance - distance_prev) > EPSILON:
+while (abs(distance) > EPSILON and times < TIMES) and abs(distance - distance_prev) > EPSILON:
     distance_prev = distance
     # update coefs
     for j in range(cols):
